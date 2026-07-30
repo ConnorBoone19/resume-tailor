@@ -1,0 +1,205 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>{{ name }} - Resume</title>
+<style>
+  @page { size: Letter; margin: 0.45in 0.65in; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 10.3pt;
+    line-height: 1.35;
+    color: #1a1a1a;
+    margin: 0;
+  }
+  h1.name {
+    font-size: 20pt;
+    margin: 0 0 2px 0;
+    letter-spacing: 0.5px;
+  }
+  .contact {
+    font-size: 9.3pt;
+    color: #333;
+    margin-bottom: 12px;
+  }
+  .contact a {
+    color: #333;
+    text-decoration: none;
+  }
+  h2.section {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1.3pt solid #4a3728;
+    color: #4a3728;
+    margin: 14px 0 6px 0;
+    padding-bottom: 2px;
+  }
+  .summary {
+    margin-bottom: 4px;
+  }
+  ul.skills-list {
+    columns: 2;
+    column-gap: 24px;
+    margin: 0;
+    padding-left: 16px;
+  }
+  ul.skills-list li {
+    break-inside: avoid;
+    margin-bottom: 2px;
+  }
+  .entry {
+    margin-bottom: 9px;
+  }
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+  }
+  .entry-title {
+    font-weight: bold;
+  }
+  .entry-org {
+    font-style: italic;
+    font-weight: normal;
+  }
+  .entry-dates {
+    font-style: italic;
+    white-space: nowrap;
+  }
+  .entry-details {
+    font-size: 9.6pt;
+    color: #333;
+    margin: 1px 0 3px 0;
+  }
+  ul.bullets {
+    margin: 2px 0 0 0;
+    padding-left: 16px;
+  }
+  ul.bullets li {
+    margin-bottom: 2px;
+  }
+  .awards-list, .pubs-list {
+    margin: 0;
+    padding-left: 16px;
+  }
+  .awards-list li, .pubs-list li {
+    margin-bottom: 2px;
+  }
+</style>
+</head>
+<body>
+
+  <h1 class="name">{{ name }}</h1>
+  <div class="contact">
+    {{ contact.email }}
+    {%- if contact.phone %} | {{ contact.phone }}{% endif -%}
+    {%- if contact.linkedin_url %} | <a href="{{ contact.linkedin_url }}">{{ contact.linkedin_display or contact.linkedin_url }}</a>{% elif contact.linkedin %} | LinkedIn: {{ contact.linkedin }}{% endif -%}
+  </div>
+
+  {% macro render_summary() %}
+  {% if summary %}
+  <h2 class="section">Summary</h2>
+  <div class="summary">{{ summary }}</div>
+  {% endif %}
+  {% endmacro %}
+
+  {% macro render_skills() %}
+  {% if skills %}
+  <h2 class="section">Technical Skills</h2>
+  <ul class="skills-list">
+    {% for skill in skills %}<li>{{ skill }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% endmacro %}
+
+  {% macro render_education() %}
+  {% if education %}
+  <h2 class="section">Education</h2>
+  {% for edu in education %}
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">{{ edu.degree }} - <span class="entry-org">{{ edu.school }}</span></span>
+      <span class="entry-dates">{{ edu.dates }}</span>
+    </div>
+    {% if edu.details %}<div class="entry-details">{{ edu.details }}</div>{% endif %}
+    {% if edu.coursework %}
+    <div class="entry-details">Relevant coursework: {{ edu.coursework | join(', ') }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+  {% endmacro %}
+
+  {% macro render_experience() %}
+  {% if experience %}
+  <h2 class="section">Relevant Experience</h2>
+  {% for exp in experience %}
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">{{ exp.title }} - <span class="entry-org">{{ exp.org }}</span></span>
+      <span class="entry-dates">{{ exp.dates }}</span>
+    </div>
+    {% if exp.bullets %}
+    <ul class="bullets">
+      {% for bullet in exp.bullets %}<li>{{ bullet }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+  {% endmacro %}
+
+  {% macro render_projects() %}
+  {% if projects %}
+  <h2 class="section">Relevant Projects</h2>
+  {% for proj in projects %}
+  <div class="entry">
+    <div class="entry-header">
+      <span class="entry-title">{{ proj.title }}{% if proj.org %} - <span class="entry-org">{{ proj.org }}</span>{% endif %}</span>
+      <span class="entry-dates">{{ proj.dates }}</span>
+    </div>
+    {% if proj.bullets %}
+    <ul class="bullets">
+      {% for bullet in proj.bullets %}<li>{{ bullet }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+  {% endif %}
+  {% endmacro %}
+
+  {% macro render_awards() %}
+  {% if awards %}
+  <h2 class="section">Awards</h2>
+  <ul class="awards-list">
+    {% for a in awards %}<li>{{ a }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% endmacro %}
+
+  {% macro render_publications() %}
+  {% if publications %}
+  <h2 class="section">Publications &amp; Presentations</h2>
+  <ul class="pubs-list">
+    {% for p in publications %}<li>{{ p }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% endmacro %}
+
+  {% set renderers = {
+    'summary': render_summary,
+    'skills': render_skills,
+    'education': render_education,
+    'experience': render_experience,
+    'projects': render_projects,
+    'awards': render_awards,
+    'publications': render_publications,
+  } %}
+  {% for section in section_order %}
+    {{ renderers[section]() }}
+  {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+# Example tailored resume, grounded against profile/master_profile.example.md.
+#
+# Every skill below appears VERBATIM in that profile's "Skills Inventory", and
+# every number appears somewhere in the profile text — so this passes
+# check_grounding.py. Change a number here to something invented and the check
+# will fail, which is the whole point.
+#
+# Try it:
+#   cp profile/master_profile.example.md profile/master_profile.md
+#   python resume_tailor/check_grounding.py examples/resume_content_example.yaml profile/master_profile.md
+
+name: Jordan Rivera
+
+contact:
+  email: jordan.rivera@example.com
+  phone: "(555) 010-0142"
+  linkedin: linkedin.com/in/example
+  linkedin_url: https://linkedin.com/in/example
+  linkedin_display: linkedin.com/in/example
+
+# Reorder these per posting, putting the most relevant first. You may DROP
+# skills, but you may not add any that aren't in the master inventory.
+skills:
+  - SolidWorks
+  - ANSYS (static structural, thermal)
+  - Finite Element Analysis
+  - GD&T (ASME Y14.5)
+  - Tolerance stack-up analysis
+  # NOTE the quotes: an unquoted value containing a colon parses as a YAML
+  # mapping and crashes the grounding check. Quote it and it matches verbatim.
+  - "Machine Shop: CNC mill, manual lathe, drill press"
+  - AutoCAD
+  - MATLAB
+
+education:
+  - degree: B.S. Mechanical Engineering
+    school: State University
+    dates: 2021 - 2025
+    details: GPA 3.4
+    coursework:
+      - Machine Design
+      - Manufacturing Processes
+      - Heat Transfer
+      - Fluid Mechanics
+
+experience:
+  - title: Engineering Intern
+    org: Example Manufacturing Co.
+    dates: June 2024 - August 2024
+    bullets:
+      - Redesigned a workholding fixture that cut changeover time by 35% across 4 production lines.
+      - Ran 12 validation tests on the new fixture and documented the results for the quality team.
+
+  - title: Shift Lead
+    org: Campus Dining Services
+    dates: September 2022 - May 2024
+    bullets:
+      - Scheduled and trained a team of 9 student employees.
+
+projects:
+  - title: Senior Design Capstone
+    org: State University
+    dates: 2024 - 2025
+    bullets:
+      - Designed and built a 2-axis solar tracker, improving daily energy capture by 18% over a fixed panel in side-by-side testing.
+      - Produced the full CAD assembly, drawings with GD&T, and a tolerance stack-up for the gearbox.
+
+awards:
+  - Dean's List, 6 semesters
+
+publications:
+  - Presented capstone results at the State University Undergraduate Research Symposium (2025).

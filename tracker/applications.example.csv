@@ -1,0 +1,3 @@
+company,role,date_applied,status,job_url,resume_file,notes,notes_file
+Example Aerospace,Mechanical Design Engineer I,2026-01-15,Applied,https://example.com/jobs/1234,../output/jordan_rivera_example_aerospace.pdf,"Rolling application. Onsite in Denver, CO.",notes/example-aerospace-mechanical-design-engineer-i.md
+Example Robotics,Mechanical Engineer (New Grad),2026-01-18,Interview,https://example.com/jobs/5678,../output/jordan_rivera_example_robotics.pdf,"Recruiter screen scheduled. Asked about GD&T experience.",notes/example-robotics-mechanical-engineer-new-grad.md

@@ -1,0 +1,16 @@
+# ---- YOUR REAL DATA — never commit ----
+# The pipeline reads profile/master_profile.md; only the .example.md is tracked.
+profile/master_profile.md
+tracker/applications.csv
+tracker/notes/
+output/
+sites/
+scratch_*
+*.pdf
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

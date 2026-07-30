@@ -1,0 +1,8 @@
+# Core pipeline
+PyYAML>=6.0
+Jinja2>=3.1
+playwright>=1.40      # HTML -> PDF; run `playwright install chromium` after installing
+pypdf>=4.0            # page-count check (enforces the 1-page rule)
+
+# Job-posting fetcher (fetch_job.py)
+beautifulsoup4>=4.12
